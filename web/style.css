@@ -219,7 +219,7 @@ button {
 
 .habit {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 16px;
   padding: 14px 16px;
@@ -282,12 +282,6 @@ button {
   min-width: 0;
 }
 
-.habit__row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .habit__name {
   margin: 0;
   font-size: 15.5px;
@@ -312,10 +306,10 @@ button {
 .habit__delete {
   display: grid;
   place-items: center;
+  align-self: center;
   flex: none;
   width: 26px;
   height: 26px;
-  margin-left: auto;
   padding: 0;
   border: 0;
   border-radius: 8px;
@@ -453,16 +447,30 @@ button {
   }
 
   .habit {
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: 10px 12px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 8px 12px;
     padding: 13px 14px;
+  }
+
+  .habit__check {
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+
+  .habit__body {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .habit__week {
     grid-column: 2;
+    grid-row: 2;
   }
 
   .habit__delete {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
     opacity: 1;
   }
 
