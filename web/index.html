@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Минималистичный трекер привычек: отмечайте выполнение каждый день и следите за серией.">
+  <title>Трекер привычек</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%234cc38a'/><path d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='%2307130c' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="app__header">
+      <div>
+        <p class="eyebrow">Трекер привычек</p>
+        <h1 class="title">Держите серию</h1>
+      </div>
+      <time class="today" id="today"></time>
+    </header>
+
+    <section class="stats" aria-label="Сводка">
+      <article class="stat">
+        <span class="stat__value" id="stat-habits">0</span>
+        <span class="stat__label">привычек</span>
+      </article>
+      <article class="stat">
+        <span class="stat__value" id="stat-done">0/0</span>
+        <span class="stat__label">сегодня</span>
+      </article>
+      <article class="stat">
+        <span class="stat__value" id="stat-best">0 дн.</span>
+        <span class="stat__label">лучшая серия</span>
+      </article>
+    </section>
+
+    <form class="add-form" id="add-form" autocomplete="off">
+      <label class="sr-only" for="habit-name">Название новой привычки</label>
+      <input
+        class="add-form__input"
+        id="habit-name"
+        name="name"
+        type="text"
+        maxlength="80"
+        placeholder="Новая привычка — например, «10 000 шагов»"
+        required
+      >
+      <button class="add-form__submit" id="add-submit" type="submit">Добавить</button>
+    </form>
+
+    <section class="panel">
+      <div class="panel__head">
+        <h2 class="panel__title">Мои привычки</h2>
+        <span class="panel__hint">Одна отметка в день</span>
+      </div>
+
+      <ul class="habits" id="habits"></ul>
+      <p class="empty" id="empty" hidden>
+        Пока пусто. Добавьте первую привычку — и начните серию.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Данные хранятся в habits.json</span>
+      <span id="sync-status" role="status" aria-live="polite">Загрузка…</span>
+    </footer>
+  </main>
+
+  <template id="habit-template">
+    <li class="habit">
+      <button class="habit__check" type="button" data-action="toggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M5 12.5 10 17.5 19 7" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <div class="habit__body">
+        <div class="habit__row">
+          <h3 class="habit__name"></h3>
+          <button class="habit__delete" type="button" data-action="delete">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"
+                    fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+        <p class="habit__meta">
+          <span>Серия <strong data-field="streak">0</strong> дн.</span>
+          <span>Рекорд <strong data-field="best">0</strong></span>
+          <span>Всего <strong data-field="total">0</strong></span>
+        </p>
+      </div>
+
+      <div class="habit__week" role="group" aria-label="Последние 7 дней"></div>
+    </li>
+  </template>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
